@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 <!DOCTYPE html><html lang="en" style=""><head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -93,6 +94,64 @@
 </aside>
 <!-- MAIN PAGE CONTENT (Padded for Sidebar) -->
 <div class="pl-72 flex-1 flex flex-col min-h-screen">
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>StudentPath — Attendance Prediction</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brandNavy: "#142B4F",
+                        brandBlue: "#4F83CC",
+                        brandTeal: "#10B981",
+                        bgSurface: "#F3F5F8",
+                        cardBg: "#FFFFFF",
+                        textMain: "#1E293B",
+                        textMuted: "#64748B",
+                        riskCritical: "#EF4444",
+                        riskWarning: "#F59E0B",
+                        riskSafe: "#10B981"
+                    },
+                    fontFamily: {
+                        headline: ["Space Grotesk", "sans-serif"],
+                        body: ["Geist", "sans-serif"],
+                        mono: ["Space Mono", "monospace"]
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { overscroll-behavior: none; }
+        ::-webkit-scrollbar { height: 6px; width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        @media (max-width: 768px) {
+            #attendance-main main { padding: 1rem; }
+        }
+    </style>
+    <link href="teacher-sidebar.css" rel="stylesheet">
+</head>
+<body class="bg-bgSurface text-textMain font-body antialiased min-h-screen flex">
+<!-- LEFT PERSISTENT COLLAPSIBLE SIDEBAR -->
+<aside id="sp-teacher-sidebar" class="sp-teacher-sidebar" data-active="attendance"></aside>
+<script src="teacher-sidebar.js"></script>
+
+<!-- MAIN PAGE CONTENT (Padded for Sidebar) -->
+<div id="attendance-main" class="sp-teacher-main flex-1 flex flex-col min-h-screen">
+    <main class="p-8 space-y-7 max-w-7xl w-full mx-auto">
+>>>>>>> Stashed changes
 
 <!-- MAIN BODY -->
 <main class="p-8 space-y-7 max-w-7xl w-full mx-auto">
@@ -102,6 +161,340 @@
 <div class="flex items-center gap-3 flex-wrap">
 <h2 class="font-headline text-2xl font-bold text-brandNavy">Attendance Prediction Engine</h2>
 
+<<<<<<< Updated upstream
+=======
+        <!-- KEY SUMMARY METRIC KPI CARDS (DYNAMICALLY CALCULATED) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Card 1: Total Students -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-textMuted font-mono">Total Students</p>
+                        <p class="font-headline text-4xl font-bold text-brandNavy mt-2" id="kpi-total">—</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-brandNavy">
+                        <span class="material-symbols-outlined text-[24px]">groups</span>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-textMuted" id="kpi-total-sub">
+                    <span id="kpi-total-sub-text">No active records loaded</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Current Attendance Above 75% -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-textMuted font-mono">Students Above 75%</p>
+                        </div>
+                        <p class="font-headline text-4xl font-bold text-emerald-600 mt-2" id="kpi-above">—</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+                        <span class="material-symbols-outlined text-[24px]">check_circle</span>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-textMuted" id="kpi-above-sub">
+                    <span id="kpi-above-sub-text">0% safe cohort</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Current Attendance Below 75% -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-textMuted font-mono">Students Below 75%</p>
+                        </div>
+                        <p class="font-headline text-4xl font-bold text-riskCritical mt-2" id="kpi-below">—</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-riskCritical">
+                        <span class="material-symbols-outlined text-[24px]">warning</span>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-textMuted" id="kpi-below-sub">
+                    <span id="kpi-below-sub-text">No data available</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- DEDICATED ML PREDICTION FILE DROPZONE -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-brandNavy flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined text-[20px]">upload_file</span>
+                    </div>
+                    <div>
+                        <h3 class="font-headline text-base font-bold text-brandNavy">Upload ML Prediction Output Sheet</h3>
+                    </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-mono text-[11px] border border-slate-200">
+Required Columns: Roll Number | Student Name | Current Attendance
+</span>
+            </div>
+            <div class="p-8 rounded-xl bg-slate-50/50 border-2 border-dashed border-slate-300 hover:border-brandNavy transition-all flex flex-col items-center justify-center text-center cursor-pointer group" onclick="document.getElementById('ml-upload-input').click()">
+                <input accept=".xlsx, .xls, .csv" class="hidden" id="ml-upload-input" onchange="handleFileUpload(event)" type="file">
+                <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-brandNavy group-hover:scale-105 transition-transform mb-2">
+                    <span class="material-symbols-outlined text-[28px]">cloud_upload</span>
+                </div>
+                <p class="text-sm font-semibold text-brandNavy">Click to browse or drag &amp; drop Python ML prediction file (.xlsx, .xls, .csv)</p>
+                <p class="text-xs text-textMuted mt-1">Accepts Microsoft Excel (.xlsx, .xls) and CSV datasets (3-column raw or ML output)</p>
+            </div>
+            <!-- File Status Pill -->
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="material-symbols-outlined text-slate-400 text-[20px] shrink-0" id="file-status-icon">cloud_off</span>
+                    <div class="truncate">
+                        <p class="text-xs font-bold text-slate-700 truncate" id="file-label-name">No File Uploaded</p>
+                        <p class="text-[11px] text-slate-500 truncate" id="file-label-meta">Upload a CSV or Excel file to compute predictions</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button class="px-2.5 py-1 text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 rounded text-brandNavy transition-colors" onclick="document.getElementById('ml-upload-input').click()">Select File</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ML ATTENDANCE PREDICTION RESULTS TABLE -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+            <!-- Header & Action Buttons -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-brandNavy text-[22px]">table_view</span>
+                        <h3 class="font-headline text-lg font-bold text-brandNavy">ML Attendance Prediction Results</h3>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brandNavy text-white hover:bg-slate-800 text-xs font-semibold rounded-lg shadow-sm transition-all" onclick="downloadAttendanceExcel()" id="btn-download-excel">
+                        <span class="material-symbols-outlined text-[16px]">description</span> Download Excel (.xlsx)
+                    </button>
+                    <button class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-brandNavy text-xs font-semibold rounded-lg border border-slate-200 transition-all" onclick="downloadAttendancePDF()" id="btn-download-pdf">
+                        <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span> Download PDF (.pdf)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+                <div class="relative w-full sm:w-80">
+                    <span class="material-symbols-outlined absolute left-3 top-2 text-slate-400 text-[18px]">search</span>
+                    <input class="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:border-brandNavy" id="table-search-input" onkeyup="renderTable()" placeholder="Search student by roll no or name..." type="text">
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <label class="text-xs font-semibold text-textMuted" for="table-status-filter">Filter Status:</label>
+                    <select class="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-medium text-brandNavy outline-none focus:border-brandNavy cursor-pointer" id="table-status-filter" onchange="renderTable()">
+                        <option value="ALL">All Students (All Status)</option>
+                        <option value="SAFE">Safe (≥75%)</option>
+                        <option value="WARNING">Condonation Warning (65%–74%)</option>
+                        <option value="CRITICAL">Critical Risk (&lt;65%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Table Viewport -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 font-mono uppercase text-[11px] text-textMuted font-semibold">
+                        <th class="py-3 px-4">Roll No</th>
+                        <th class="py-3 px-4">Student Name</th>
+                        <th class="py-3 px-4 text-center">Current Att.</th>
+                        <th class="py-3 px-4 text-center">ML Predicted</th>
+                        <th class="py-3 px-4 text-center">Lectures Needed</th>
+                        <th class="py-3 px-4 text-center">Confidence</th>
+                        <th class="py-3 px-4">Risk Status</th>
+                        <th class="py-3 px-4 text-right">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100" id="attendance-tbody"></tbody>
+                </table>
+            </div>
+            <!-- Table Footer -->
+            <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-textMuted pt-1 gap-2">
+                <span class="font-medium text-slate-500" id="table-counter">No student records loaded.</span>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- ATTENDANCE DATA VISUALIZATION SECTION -->
+        <!-- ================================================================= -->
+        <section class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm space-y-6" id="attendance-analytics-section">
+            <!-- SECTION HEADING & VISUAL LEGEND -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-brandNavy text-[26px]">analytics</span>
+                        <h2 class="font-headline text-xl font-bold text-brandNavy">Attendance Analytics — Actual vs Predicted</h2>
+                    </div>
+                    <p class="text-sm text-textMuted">
+                        Compare uploaded attendance data with machine learning predictions to understand student attendance trends.
+                    </p>
+                </div>
+                <!-- Legend Badges -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-brandNavy"></span>
+                        <span class="text-xs font-semibold text-brandNavy">Actual Attendance</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-brandTeal"></span>
+                        <span class="text-xs font-semibold text-brandTeal">Predicted Attendance</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 2: GRAPH 2 (DISTRIBUTION) & GRAPH 3 (BELOW 75% DONUT) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- GRAPH 2: ATTENDANCE DISTRIBUTION -->
+                <div class="p-6 bg-slate-50/60 rounded-xl border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-brandNavy text-[20px]">equalizer</span>
+                                <h3 class="font-headline text-base font-bold text-brandNavy">Graph 2 — Attendance Distribution</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 5 Tiers Bars (Computed Dynamically) -->
+                    <div class="space-y-3.5 py-1" id="tiers-container"></div>
+                    <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600 flex items-center justify-between">
+                        <span class="font-semibold">Cumulative Below 75% Attention Zone:</span>
+                        <span class="font-mono font-bold text-riskCritical" id="tier-total-below">— (0%)</span>
+                    </div>
+                </div>
+
+                <!-- GRAPH 3: STUDENTS BELOW THE 75% THRESHOLD (DONUT / COMPLIANCE SEGMENTS) -->
+                <div class="p-6 bg-slate-50/60 rounded-xl border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-brandNavy text-[20px]">pie_chart</span>
+                                <h3 class="font-headline text-base font-bold text-brandNavy">Graph 3 — Students Below 75% Threshold</h3>
+                            </div>
+                        </div>
+                        <p class="text-xs text-textMuted mt-1.5">Proportion of class meeting attendance requirements vs students requiring condonation.</p>
+                    </div>
+                    <!-- Donut Visualizer and Breakdown -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-6 py-2">
+                        <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                <path class="text-slate-200" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4.5"></path>
+                                <path class="text-emerald-500 transition-all duration-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" id="donut-safe-arc" stroke="currentColor" stroke-dasharray="0, 100" stroke-linecap="round" stroke-width="4.5"></path>
+                                <path class="text-riskCritical transition-all duration-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" id="donut-risk-arc" stroke="currentColor" stroke-dasharray="0, 100" stroke-dashoffset="0" stroke-linecap="round" stroke-width="4.5"></path>
+                            </svg>
+                            <div class="absolute flex flex-col items-center justify-center text-center">
+                                <span class="font-headline text-2xl font-bold text-brandNavy" id="donut-pct-below">—</span>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Below 75%</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 space-y-2.5 w-full">
+                            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-700">75% &amp; Above</p>
+                                        <p class="text-[11px] text-slate-500">University Safe Cohort</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-mono font-bold text-slate-700" id="donut-safe-count">—</p>
+                                    <p class="text-[11px] text-emerald-600 font-mono font-semibold" id="donut-safe-pct">0%</p>
+                                </div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-riskCritical shrink-0"></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-700">Below 75% Threshold</p>
+                                        <p class="text-[11px] text-slate-500">Condonation Notice Mandated</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-mono font-bold text-slate-700" id="donut-risk-count">—</p>
+                                    <p class="text-[11px] text-riskCritical font-mono font-semibold" id="donut-risk-pct">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-100 text-xs text-textMuted flex items-start gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-riskCritical shrink-0 mt-0.5">notification_important</span>
+                        <span><strong>Compliance Rule:</strong> Actual attendance &lt; 75% restricts exam hall pass issuance without endorsed condonation certificate.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRAPH 4: ACTUAL VS PREDICTED ATTENDANCE SUMMARY (CLASS LEVEL AVERAGE) -->
+            <div class="p-6 bg-slate-50/60 rounded-xl border border-slate-200 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                    <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-brandNavy text-[22px]">trending_up</span>
+                        <div>
+                            <h3 class="font-headline text-base font-bold text-brandNavy">Graph 4 — Actual vs Predicted Attendance Summary</h3>
+                        </div>
+                    </div>
+                    <span class="font-mono text-xs font-bold text-brandTeal" id="summary-net-trend"></span>
+                </div>
+                <!-- Comparative Dual Gauges -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
+                    <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[18px]">fact_check</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-brandNavy">Class Average Actual Attendance</p>
+                                    <p class="text-[11px] text-textMuted">Calculated from verified log sheets</p>
+                                </div>
+                            </div>
+                            <span class="font-headline text-3xl font-bold text-brandNavy font-mono" id="class-avg-actual">—</span>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                <div class="bg-brandNavy h-3 rounded-full transition-all duration-700" id="class-bar-actual" style="width: 0%;"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-textMuted font-mono">
+                                <span>0%</span>
+                                <span class="text-brandNavy font-semibold">Mandatory Line: 75%</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[18px]">insights</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-brandNavy">Class Average Predicted Attendance</p>
+                                    <p class="text-[11px] text-textMuted">ML Model projection for end-of-semester</p>
+                                </div>
+                            </div>
+                            <span class="font-headline text-3xl font-bold text-brandTeal font-mono" id="class-avg-predicted">—</span>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                <div class="bg-brandTeal h-3 rounded-full transition-all duration-700" id="class-bar-predicted" style="width: 0%;"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-textMuted font-mono">
+                                <span>0%</span>
+                                <span class="text-slate-500 font-bold" id="class-delta-sub">Awaiting data</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-3 bg-blue-50/70 border border-blue-200/70 rounded-xl text-xs text-brandNavy" id="academic-advisory-text">
+                    Upload a dataset to generate cohort advisory insights.
+                </div>
+            </div>
+        </section>
+    </main>
+>>>>>>> Stashed changes
 </div>
 
 </div>
@@ -356,6 +749,7 @@
 </div>
 <!-- JAVASCRIPT: PURE DYNAMIC COMPUTATION DIRECTLY FROM ML DATASET -->
 <script>
+<<<<<<< Updated upstream
     // Authentic dataset matching your Python ML model output (attendance_ml_results.xlsx)
     // Strictly verified values:
     // Aarav: curr 88.0, pred 91.5 (+3.5), lectures needed 0 (Met), Safe
@@ -376,18 +770,32 @@
       range: "ALL",
       quick: "ALL"
     };
+=======
+    let studentDataset = [];
+
+    let currentDatasetFilename = "";
+
+>>>>>>> Stashed changes
 
     /**
      * Master reactive rendering function.
      * All KPIs, graphs, table rows, and labels are 100% computed from studentDataset.
      */
     function renderAllAnalytics() {
+<<<<<<< Updated upstream
       updateKPICards();
       renderTable();
       renderGroupedBars();
       renderDistributionTiers();
       renderDonutThreshold();
       renderClassSummary();
+=======
+        updateKPICards();
+        renderTable();
+        renderDistributionTiers();
+        renderDonutThreshold();
+        renderClassSummary();
+>>>>>>> Stashed changes
     }
 
     /**
@@ -411,11 +819,25 @@
         return;
       }
 
+<<<<<<< Updated upstream
       // Exact mathematical calculation based on Current Attendance:
       const safeActualStudents = studentDataset.filter(s => s.currAtt >= 75);
       const belowActualStudents = studentDataset.filter(s => s.currAtt < 75);
       const safePredStudents = studentDataset.filter(s => s.predAtt >= 75);
       const belowPredStudents = studentDataset.filter(s => s.predAtt < 75);
+=======
+        if (total === 0) {
+            safeSetText('kpi-total', "—");
+            safeSetText('kpi-above', "—");
+            safeSetText('kpi-below', "—");
+            safeSetText('kpi-total-sub-text', "No active records loaded");
+            safeSetText('kpi-above-sub-text', "0% safe cohort");
+            safeSetText('kpi-below-sub-text', "No data available");
+            safeSetText('count-all-badge', "0");
+            safeSetText('count-below-badge', "0");
+            return;
+        }
+>>>>>>> Stashed changes
 
       const countTotal = total;
       const countAboveActual = safeActualStudents.length;
@@ -520,6 +942,7 @@
       document.getElementById('table-counter').textContent = `Displaying ${matched} of ${studentDataset.length} student inferences from ${currentDatasetFilename}`;
     }
 
+<<<<<<< Updated upstream
     /**
      * GRAPH 1: GROUPED BAR CHART
      * Renders Actual vs Predicted bars for each student
@@ -602,6 +1025,174 @@
         `;
         container.appendChild(col);
       });
+=======
+    function renderDistributionTiers() {
+        const container = document.getElementById('tiers-container');
+        const list = studentDataset;
+        const total = list.length;
+        if (!container) return;
+        if (total === 0) {
+            container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Upload attendance data to view distribution.</p>`;
+            safeSetText('tier-total-below', '— (0%)');
+            return;
+        }
+
+        const b1 = list.filter(s => s.currAtt < 50).length;
+        const b2 = list.filter(s => s.currAtt >= 50 && s.currAtt < 60).length;
+        const b3 = list.filter(s => s.currAtt >= 60 && s.currAtt < 75).length;
+        const b4 = list.filter(s => s.currAtt >= 75 && s.currAtt < 90).length;
+        const b5 = list.filter(s => s.currAtt >= 90).length;
+
+        const bands = [
+            { label: "90% – 100% (Exemplary)", count: b5, color: "bg-emerald-500" },
+            { label: "75% – 89% (Safe Standing)", count: b4, color: "bg-brandBlue" },
+            { label: "60% – 74% (Condonation Zone)", count: b3, color: "bg-amber-500" },
+            { label: "50% – 59% (High Risk)", count: b2, color: "bg-orange-500" },
+            { label: "Below 50% (Critical Detention)", count: b1, color: "bg-riskCritical" }
+        ];
+
+        container.innerHTML = bands.map(b => {
+            const pct = ((b.count / total) * 100).toFixed(b.count > 0 ? 1 : 0);
+            return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-slate-700">${b.label}</span>
+              <span class="font-mono font-bold text-slate-600">${b.count} student${b.count === 1 ? '' : 's'} (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+              <div class="${b.color} h-2.5 rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+        }).join('');
+
+        const belowTotal = b1 + b2 + b3;
+        const belowPct = ((belowTotal / total) * 100).toFixed(1);
+        safeSetText('tier-total-below', `${belowTotal} of ${total} students (${belowPct}%)`);
+    }
+
+    function renderDonutThreshold() {
+        const total = studentDataset.length;
+        const safeArc = document.getElementById('donut-safe-arc');
+        const riskArc = document.getElementById('donut-risk-arc');
+        if (total === 0) {
+            safeSetText('donut-pct-below', '—');
+            safeSetText('donut-safe-count', '—');
+            safeSetText('donut-safe-pct', '0%');
+            safeSetText('donut-risk-count', '—');
+            safeSetText('donut-risk-pct', '0%');
+            if (safeArc) safeArc.setAttribute('stroke-dasharray', '0, 100');
+            if (riskArc) {
+                riskArc.setAttribute('stroke-dashoffset', '0');
+                riskArc.setAttribute('stroke-dasharray', '0, 100');
+            }
+            return;
+        }
+
+        const safe = studentDataset.filter(s => s.currAtt >= 75).length;
+        const risk = studentDataset.filter(s => s.currAtt < 75).length;
+
+        const safePct = ((safe / total) * 100).toFixed(1);
+        const riskPct = ((risk / total) * 100).toFixed(1);
+
+        safeSetText('donut-pct-below', `${Math.round(riskPct)}%`);
+        safeSetText('donut-safe-count', `${safe} student${safe === 1 ? '' : 's'}`);
+        safeSetText('donut-safe-pct', `${safePct}%`);
+        safeSetText('donut-risk-count', `${risk} student${risk === 1 ? '' : 's'}`);
+        safeSetText('donut-risk-pct', `${riskPct}%`);
+
+        if (safeArc && riskArc) {
+            safeArc.setAttribute('stroke-dasharray', `${safePct}, 100`);
+            riskArc.setAttribute('stroke-dashoffset', `-${safePct}`);
+            riskArc.setAttribute('stroke-dasharray', `${riskPct}, 100`);
+        }
+    }
+
+    function renderClassSummary() {
+        const list = studentDataset;
+        const total = list.length;
+        const barActual = document.getElementById('class-bar-actual');
+        const barPred = document.getElementById('class-bar-predicted');
+        if (total === 0) {
+            safeSetText('class-avg-actual', '—');
+            safeSetText('class-avg-predicted', '—');
+            if (barActual) barActual.style.width = '0%';
+            if (barPred) barPred.style.width = '0%';
+            safeSetText('class-delta-sub', 'Awaiting data');
+            safeSetText('summary-net-trend', '');
+            safeSetText('academic-advisory-text', 'Upload a dataset to generate cohort advisory insights.');
+            return;
+        }
+
+        const avgActual = (list.reduce((acc, s) => acc + s.currAtt, 0) / total).toFixed(1);
+        const avgPred = (list.reduce((acc, s) => acc + s.predAtt, 0) / total).toFixed(1);
+        const netDelta = (avgPred - avgActual).toFixed(1);
+
+        safeSetText('class-avg-actual', `${avgActual}%`);
+        if (barActual) barActual.style.width = `${Math.min(100, avgActual)}%`;
+
+        safeSetText('class-avg-predicted', `${avgPred}%`);
+        if (barPred) barPred.style.width = `${Math.min(100, avgPred)}%`;
+
+        const deltaTxt = Number(netDelta) >= 0 ? `+${netDelta}% Net Growth` : `${netDelta}% Trajectory Dip`;
+        safeSetText('class-delta-sub', deltaTxt);
+        safeSetText('summary-net-trend', `Net Cohort Trend: ${Number(netDelta) >= 0 ? '+' : ''}${netDelta}%`);
+
+        const belowCount = list.filter(s => s.currAtt < 75).length;
+        const belowNames = list.filter(s => s.currAtt < 75).map(s => s.name).join(', ');
+        if (belowCount > 0) {
+            safeSetHTML('academic-advisory-text', `<strong>Advisory:</strong> The class average is ${avgActual}% actual / ${avgPred}% predicted. Targeted intervention required for ${belowCount} student${belowCount === 1 ? '' : 's'} (${belowNames}) to clear the 75% condonation barrier.`);
+        } else {
+            safeSetHTML('academic-advisory-text', `<strong>Advisory:</strong> Excellent cohort performance! 100% of students currently satisfy the 75% mandatory condonation policy.`);
+        }
+    }
+
+    // Parse CSV/Excel in the browser so we always have raw Current Attendance
+    async function parseLocalFileRows(file) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    let rows = [];
+                    if ((file.name.endsWith('.xlsx') || file.name.endsWith('.xls')) && window.XLSX) {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array' });
+                        rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { defval: '' });
+                    } else {
+                        const text = new TextDecoder().decode(e.target.result);
+                        const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+                        if (lines.length <= 1) return resolve([]);
+                        const delim = lines[0].includes(';') ? ';' : (lines[0].includes('\t') ? '\t' : ',');
+                        const headers = lines[0].split(delim).map(h => h.trim().replace(/^"|"$/g, ''));
+                        for (let i = 1; i < lines.length; i++) {
+                            const p = lines[i].split(delim).map(s => s.trim().replace(/^"|"$/g, ''));
+                            const obj = {};
+                            headers.forEach((h, idx) => obj[h] = p[idx] || '');
+                            obj.__rawParts = p;
+                            rows.push(obj);
+                        }
+                    }
+                    resolve(rows);
+                } catch (err) {
+                    console.warn("Local parse error:", err);
+                    resolve([]);
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        });
+    }
+
+    function findValueByKeywords(obj, keywords) {
+        if (!obj || typeof obj !== 'object') return null;
+        for (const k of Object.keys(obj)) {
+            if (k === '__rawParts') continue;
+            const cleanKey = k.toLowerCase().replace(/[_-]/g, ' ').trim();
+            if (keywords.some(kw => cleanKey.includes(kw))) {
+                return obj[k];
+            }
+        }
+        return null;
+>>>>>>> Stashed changes
     }
 
     /**
