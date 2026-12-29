@@ -1,50 +1,164 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>StudentPath — Attendance Prediction &amp; Graphical Analytics</title>
-    <link href="https://fonts.googleapis.com" rel="preconnect">
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        brandNavy: "#142B4F",
-                        brandBlue: "#4F83CC",
-                        brandTeal: "#10B981",
-                        bgSurface: "#F3F5F8",
-                        cardBg: "#FFFFFF",
-                        textMain: "#1E293B",
-                        textMuted: "#64748B",
-                        riskCritical: "#EF4444",
-                        riskWarning: "#F59E0B",
-                        riskSafe: "#10B981"
-                    },
-                    fontFamily: {
-                        headline: ["Space Grotesk", "sans-serif"],
-                        body: ["Geist", "sans-serif"],
-                        mono: ["Space Mono", "monospace"]
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        body { overscroll-behavior: none; }
-        ::-webkit-scrollbar { height: 6px; width: 6px; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    </style>
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>StudentPath — Attendance Prediction &amp; Graphical Analytics</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: "#142B4F",
+            brandBlue: "#4F83CC",
+            brandTeal: "#10B981",
+            bgSurface: "#F3F5F8",
+            cardBg: "#FFFFFF",
+            textMain: "#1E293B",
+            textMuted: "#64748B",
+            riskCritical: "#EF4444",
+            riskWarning: "#F59E0B",
+            riskSafe: "#10B981"
+          },
+          fontFamily: {
+            headline: ["Space Grotesk", "sans-serif"],
+            body: ["Geist", "sans-serif"],
+            mono: ["Space Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body { overscroll-behavior: none; }
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  </style>
 </head>
 <body class="bg-bgSurface text-textMain font-body antialiased min-h-screen flex">
 <!-- LEFT PERSISTENT SIDEBAR -->
 <aside class="fixed left-0 top-0 h-full w-72 bg-brandNavy z-50 flex flex-col justify-between shadow-xl">
+<div class="flex flex-col flex-1 min-h-0">
+<!-- Brand Header -->
+<div class="px-6 pt-7 pb-6 border-b border-white/10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#001733] border border-blue-400/20 flex items-center justify-center shadow shrink-0">
+<span class="material-symbols-outlined text-[#38bdf8] text-[22px]">school</span>
+</div>
+<span class="font-headline text-2xl text-white tracking-tight font-bold">StudentPath</span>
+</div>
+<p class="mt-2 font-mono text-[11px] uppercase tracking-wider text-blue-200/80">Intelligent Profiling &amp; Telemetry</p>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-blue-100/80 hover:bg-white/10 hover:text-white transition-all" href="teacher-dashboard.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm bg-white text-brandNavy font-semibold shadow-sm" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[20px]">event_upcoming</span>
+<span class="">Attendance Prediction</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-blue-100/80 hover:bg-white/10 hover:text-white transition-all" href="mark-pre.html">
+<span class="material-symbols-outlined text-[20px]">query_stats</span>
+<span class="">Marks Prediction</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-blue-100/80 hover:bg-white/10 hover:text-white transition-all" href="career.html">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+<span class="">Career Recommendation</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-blue-100/80 hover:bg-white/10 hover:text-white transition-all" href="std-rec.html">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="">Student Records</span>
+</a>
+</nav>
+</div>
+<!-- User Profile & Action Footer -->
+<div class="p-4 bg-black/20 border-t border-white/10">
+<div class="flex items-center gap-3 mb-3 p-2.5 rounded-lg bg-white/5"><div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white shrink-0"><span class="material-symbols-outlined text-[20px]">person</span></div><div class="flex-1 min-w-0"><p class="text-sm font-semibold text-white truncate" id="sidebar-user-name">Authenticated Faculty</p><p class="text-xs text-blue-200/70 truncate" id="sidebar-user-role">Session Active</p></div></div>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<button class="flex items-center justify-center gap-1.5 py-1.5 rounded-md text-blue-200 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">settings</span> Settings
+        </button>
+<button class="flex items-center justify-center gap-1.5 py-1.5 rounded-md text-blue-200 hover:bg-white/10 hover:text-white transition-colors" onclick="logoutTeacher()">
+<span class="material-symbols-outlined text-[16px]">logout</span> Logout
+        </button>
+</div>
+</div>
+</aside>
+<!-- MAIN PAGE CONTENT (Padded for Sidebar) -->
+<div class="pl-72 flex-1 flex flex-col min-h-screen">
+
+<!-- MAIN BODY -->
+<main class="p-8 space-y-7 max-w-7xl w-full mx-auto">
+<!-- BANNER / OPERATIONAL HEADER -->
+<div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-3 flex-wrap">
+<h2 class="font-headline text-2xl font-bold text-brandNavy">Attendance Prediction Engine</h2>
+
+</div>
+
+</div>
+<div class="flex items-center gap-2">
+
+</div>
+</div>
+<!-- KEY SUMMARY METRIC KPI CARDS (DYNMICALLY CALCULATED) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- Card 1: Total Students -->
+<div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between"><div class="flex items-start justify-between"><div><p class="text-xs font-semibold uppercase tracking-wider text-textMuted font-mono">Total Students</p><p class="font-headline text-4xl font-bold text-slate-400 mt-2" id="kpi-total">—</p></div><div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400"><span class="material-symbols-outlined text-[24px]">groups</span></div></div><div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-textMuted" id="kpi-total-sub"></div></div>
+<!-- Card 2: Current Attendance Above 75% -->
+<div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between"><div class="flex items-start justify-between"><div><div class="flex items-center gap-1.5"><p class="text-xs font-semibold uppercase tracking-wider text-textMuted font-mono">Students Above 75%</p></div><p class="font-headline text-4xl font-bold text-slate-400 mt-2" id="kpi-above">—</p></div><div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400"><span class="material-symbols-outlined text-[24px]">check_circle</span></div></div><div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-textMuted" id="kpi-above-sub"></div></div>
+<!-- Card 3: Current Attendance Below 75% -->
+<div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between"><div class="flex items-start justify-between"><div><div class="flex items-center gap-1.5"><p class="text-xs font-semibold uppercase tracking-wider text-textMuted font-mono">Students Below 75%</p></div><p class="font-headline text-4xl font-bold text-slate-400 mt-2" id="kpi-below">—</p></div><div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400"><span class="material-symbols-outlined text-[24px]">warning</span></div></div><div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-textMuted" id="kpi-below-sub"></div></div>
+</div>
+<!-- DEDICATED ML PREDICTION FILE DROPZONE -->
+<div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-brandNavy flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+</div>
+<div>
+<h3 class="font-headline text-base font-bold text-brandNavy">Upload ML Prediction Output Sheet</h3>
+
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-mono text-[11px] border border-slate-200">
+            Required Columns: Roll Number | Student Name | Current Attendance&nbsp;</span>
+</div>
+<div class="p-8 rounded-xl bg-slate-50/50 border-2 border-dashed border-slate-300 hover:border-brandNavy transition-all flex flex-col items-center justify-center text-center cursor-pointer group" onclick="document.getElementById('ml-upload-input').click()">
+<input accept=".xlsx, .xls, .csv" class="hidden" id="ml-upload-input" onchange="handleFileUpload(event)" type="file">
+<div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-brandNavy group-hover:scale-105 transition-transform mb-2">
+<span class="material-symbols-outlined text-[28px]">cloud_upload</span>
+</div>
+<p class="text-sm font-semibold text-brandNavy">Click to browse or drag &amp; drop Python ML prediction file (.xlsx, .xls, .csv)</p>
+<p class="text-xs text-textMuted mt-1">Accepts Microsoft Excel (.xlsx, .xls) and CSV datasets</p>
+</div>
+<!-- File Status Pill -->
+<div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between"><div class="flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-slate-400 text-[20px] shrink-0" id="file-status-icon">cloud_off</span><div class="truncate"><p class="text-xs font-bold text-slate-700 truncate" id="file-label-name">No File Uploaded</p></div></div><div class="flex items-center gap-2 shrink-0"><button class="px-2.5 py-1 text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 rounded text-brandNavy transition-colors" onclick="document.getElementById('ml-upload-input').click()">Select File</button></div></div>
+</div>
+<!-- ML ATTENDANCE PREDICTION RESULTS TABLE -->
+<div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+<!-- Header & Action Buttons -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-brandNavy text-[22px]">table_view</span>
+<h3 class="font-headline text-lg font-bold text-brandNavy">ML Attendance Prediction Results</h3>
+
+</div>
+
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brandNavy text-white hover:bg-slate-800 text-xs font-semibold rounded-lg shadow-sm transition-all cursor-not-allowed" onclick="downloadAttendanceExcel()" id="btn-download-excel" disabled="disabled">
+<span class="material-symbols-outlined text-[16px]">description</span> Download Excel (.xlsx)
     <div class="flex flex-col flex-1 min-h-0">
         <!-- Brand Header -->
         <div class="px-6 pt-7 pb-6 border-b border-white/10">
@@ -523,6 +637,12 @@ Required Columns: Roll Number | Student Name | Current Attendance
 </div>
 
 <script>
+    // Authentic dataset matching your Python ML model output (attendance_ml_results.xlsx)
+    // Strictly verified values:
+    // Aarav: curr 88.0, pred 91.5 (+3.5), lectures needed 0 (Met), Safe
+    // Ananya: curr 72.0, pred 76.5 (+4.5), lectures needed 3, Warning (curr <75, pred >=75)
+    // Rohan: curr 64.0, pred 62.0 (-2.0), lectures needed 8, Critical (<65)
+    // Pooja: curr 92.5, pred 94.0 (+1.5), lectures needed 0 (Met), Safe
     let studentDataset = [
         { roll: "101", name: "Aarav Sharma", currAtt: 88.0, predAtt: 91.5, req: "0 (Met)", confidence: 95.2, status: "SAFE" },
         { roll: "102", name: "Ananya Iyer", currAtt: 72.0, predAtt: 76.5, req: "3 lectures", confidence: 91.8, status: "WARNING" },
@@ -538,6 +658,11 @@ Required Columns: Roll Number | Student Name | Current Attendance
         quick: "ALL"
     };
 
+    let studentDataset = [];
+
+    let currentDatasetFilename = "";
+
+
     function safeSetText(id, text) {
         const el = document.getElementById(id);
         if (el) el.textContent = text;
@@ -549,21 +674,42 @@ Required Columns: Roll Number | Student Name | Current Attendance
     }
 
     function renderAllAnalytics() {
+      updateKPICards();
+      renderTable();
+      renderGroupedBars();
+      renderDistributionTiers();
+      renderDonutThreshold();
+      renderClassSummary();
+
         updateKPICards();
         renderTable();
         renderGroupedBars();
         renderDistributionTiers();
         renderDonutThreshold();
         renderClassSummary();
+
     }
 
     function updateKPICards() {
-        const total = studentDataset.length;
+      const total = studentDataset.length;
+      
+      if (total === 0) {
+        document.getElementById('kpi-total').textContent = "00";
+        document.getElementById('kpi-above').textContent = "00";
+        document.getElementById('kpi-below').textContent = "00";
+        document.getElementById('kpi-total-sub-text').textContent = "No active records loaded";
+        document.getElementById('kpi-above-sub-text').textContent = "0% safe cohort";
+        document.getElementById('kpi-below-sub-text').textContent = "No data available";
+        if (document.getElementById('count-all-badge')) document.getElementById('count-all-badge').textContent = "0";
+        if (document.getElementById('count-below-badge')) document.getElementById('count-below-badge').textContent = "0";
+        return;
+      }
 
-        if (total === 0) {
-            safeSetText('kpi-total', "00");
-            safeSetText('kpi-above', "00");
-            safeSetText('kpi-below', "00");
+      // Exact mathematical calculation based on Current Attendance:
+      const safeActualStudents = studentDataset.filter(s => s.currAtt >= 75);
+      const belowActualStudents = studentDataset.filter(s => s.currAtt < 75);
+      const safePredStudents = studentDataset.filter(s => s.predAtt >= 75);
+      const belowPredStudents = studentDataset.filter(s => s.predAtt < 75);
             safeSetText('kpi-total-sub-text', "No active records loaded");
             safeSetText('kpi-above-sub-text', "0% safe cohort");
             safeSetText('kpi-below-sub-text', "No data available");
@@ -571,6 +717,30 @@ Required Columns: Roll Number | Student Name | Current Attendance
             safeSetText('count-below-badge', "0");
             return;
         }
+
+
+      const countTotal = total;
+      const countAboveActual = safeActualStudents.length;
+      const countBelowActual = belowActualStudents.length;
+
+      document.getElementById('kpi-total').textContent = countTotal < 10 ? '0' + countTotal : countTotal;
+      document.getElementById('kpi-above').textContent = countAboveActual < 10 ? '0' + countAboveActual : countAboveActual;
+      document.getElementById('kpi-below').textContent = countBelowActual < 10 ? '0' + countBelowActual : countBelowActual;
+
+      const safeActualPct = ((countAboveActual / total) * 100).toFixed(1);
+      const belowActualPct = ((countBelowActual / total) * 100).toFixed(1);
+      const safeNames = safeActualStudents.map(s => s.name.split(' ')[0]).join(', ');
+      const belowNames = belowActualStudents.map(s => s.name.split(' ')[0]).join(', ');
+
+      document.getElementById('kpi-total-sub-text').textContent = `${total} Students Evaluated (${currentDatasetFilename})`;
+      document.getElementById('kpi-above-sub-text').textContent = `${safeActualPct}% current safe (${safeNames || 'None'}) | ${safePredStudents.length} predicted (${((safePredStudents.length / total) * 100).toFixed(1)}%)`;
+      document.getElementById('kpi-below-sub-text').textContent = `Current: ${countBelowActual} Below 75% (${belowNames || 'None'}) | Predicted: ${belowPredStudents.length} Below`;
+
+      const countAll = document.getElementById('count-all-badge');
+      const countBelow = document.getElementById('count-below-badge');
+      if (countAll) countAll.textContent = total;
+      if (countBelow) countBelow.textContent = countBelowActual;
+
 
         const safeActualStudents = studentDataset.filter(s => s.currAtt >= 75);
         const belowActualStudents = studentDataset.filter(s => s.currAtt < 75);
@@ -674,6 +844,10 @@ Required Columns: Roll Number | Student Name | Current Attendance
         safeSetText('table-counter', `Displaying ${matched} of ${studentDataset.length} student inferences from ${currentDatasetFilename}`);
     }
 
+    /**
+     * GRAPH 1: GROUPED BAR CHART
+     * Renders Actual vs Predicted bars for each student
+     */
     function renderGroupedBars() {
         const container = document.getElementById('grouped-bars-canvas');
         if (!container) return;
@@ -745,6 +919,8 @@ Required Columns: Roll Number | Student Name | Current Attendance
             <p class="font-mono text-[10px] text-slate-400">${st.roll}</p>
           </div>
         `;
+        container.appendChild(col);
+      });
             container.appendChild(col);
         });
     }

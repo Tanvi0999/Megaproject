@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script>
@@ -57,20 +57,7 @@
     line-height: 1.5;
     min-height: 100vh;
   }
-  .app-sidebar {
-    width: 260px;
-    background-color: #142B4F;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 50;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.12);
-  }
   .app-main {
-    margin-left: 260px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -80,110 +67,15 @@
     border-color: #142B4F !important;
     background-color: #F8FAFC !important;
   }
-  @media (max-width: 900px) {
-    .app-sidebar {
-      transform: translateX(-100%);
-      transition: transform 0.3s ease;
-    }
-    .app-sidebar.open {
-      transform: translateX(0);
-    }
-    .app-main {
-      margin-left: 0;
-    }
-  }
 </style>
+<link href="teacher-sidebar.css" rel="stylesheet">
 </head>
 <body class="bg-[#F4F6FA] text-[#1E293B] antialiased">
-<!-- 1. LEFT PERSISTENT NAVIGATION SIDEBAR -->
-<aside class="app-sidebar" id="appSidebar">
-<!-- Brand Header -->
-<div class="px-6 pt-7 pb-6 border-b border-white/10">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-[#001733] border border-blue-400/20 flex items-center justify-center shadow shrink-0">
-<span class="material-symbols-outlined text-[#38bdf8] text-[22px]">school</span>
-</div>
-<span class="font-headline text-2xl text-white tracking-tight font-bold">StudentPath</span>
-</div>
-<p class="mt-2 font-mono text-[11px] uppercase tracking-wider text-blue-200/80">Intelligent Profiling &amp; Telemetry</p>
-</div>
-<!-- Navigation Item Links -->
-<nav style="flex: 1; padding: 18px 12px; display: flex; flex-direction: column; gap: 6px;">
-<a href="teacher-dashboard.html" onmouseout="this.style.background='transparent';this.style.color='#8197BA'" onmouseover="this.style.background='rgba(255,255,255,0.06)';this.style.color='#FFFFFF'" style="color: rgb(129, 151, 186); padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 0.88rem; font-weight: 500; border-radius: 6px; transition: 0.2s;" class="">
-<svg fill="currentColor" height="18" viewBox="0 0 24 24" width="18">
-<path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"></path>
-</svg>
-<span class="">Dashboard</span>
-</a>
-<a href="att-pre.html" onmouseout="this.style.background='transparent';this.style.color='#8197BA'" onmouseover="this.style.background='rgba(255,255,255,0.06)';this.style.color='#FFFFFF'" style="color: rgb(129, 151, 186); padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 0.88rem; font-weight: 500; border-radius: 6px; transition: 0.2s;" class="">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18">
-<rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
-<line x1="16" x2="16" y1="2" y2="6"></line>
-<line x1="8" x2="8" y1="2" y2="6"></line>
-<line x1="3" x2="21" y1="10" y2="10"></line>
-<polyline points="12 14 12 17 15 17"></polyline>
-</svg>
-<span class="">Attendance Prediction</span>
-</a>
-<a href="mark-pre.html" onmouseout="this.style.background='transparent';this.style.color='#8197BA'" onmouseover="this.style.background='rgba(255,255,255,0.06)';this.style.color='#FFFFFF'" style="color: rgb(129, 151, 186); padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 0.88rem; font-weight: 500; border-radius: 6px; transition: 0.2s;" class="">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18">
-<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-<polyline points="16 7 22 7 22 13"></polyline>
-</svg>
-<span class="">Marks Prediction</span>
-</a>
-<a href="#career-recommendation" style="background-color: rgb(223, 232, 252); color: rgb(23, 36, 58); font-weight: 700; border-radius: 6px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 0.88rem; box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px;" class="">
-<svg fill="none" height="18" stroke="#17243A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" width="18">
-<circle cx="12" cy="12" r="10"></circle>
-<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-</svg>
-<span class="">Career Recommendation</span>
-</a>
-<a href="std-rec.html" onmouseout="this.style.background='transparent';this.style.color='#8197BA'" onmouseover="this.style.background='rgba(255,255,255,0.06)';this.style.color='#FFFFFF'" style="color: rgb(129, 151, 186); padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 0.88rem; font-weight: 500; border-radius: 6px; transition: 0.2s;" class="">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18">
-<path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-<path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-</svg>
-<span class="">Student Records</span>
-</a>
-</nav>
-<!-- Anchored Faculty / Authenticated Session Footer -->
-<div style="padding: 16px; background-color: #091426; border-top: 1px solid rgba(255, 255, 255, 0.08);">
-<div style="background-color: #111E33; border: 1px solid #1B2F4F; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; gap: 11px; margin-bottom: 12px;">
-<div style="width: 34px; height: 34px; border-radius: 50%; background-color: #1c3357; display: flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0;">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18">
-<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-<circle cx="12" cy="7" r="4"></circle>
-</svg>
-</div>
-<div style="overflow: hidden;">
-<div style="font-size: 0.8rem; font-weight: 700; color: rgb(255, 255, 255); line-height: 1.2;" class="">Authenticated Faculty</div>
-<div style="font-size: 0.68rem; color: rgb(129, 151, 186); display: flex; align-items: center; gap: 6px; margin-top: 3px;" class="">
-<span style="width: 7px; height: 7px; border-radius: 50%; background-color: #38BDF8; display: inline-block;"></span> Session Active
-        </div>
-</div>
-</div>
-<div style="display: flex; justify-content: space-between; padding: 0 4px;">
-<button onclick="alert('Settings opened')" onmouseout="this.style.color='#8197BA'" onmouseover="this.style.color='#FFFFFF'" style="background: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: rgb(129, 151, 186); font-size: 0.74rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer;" class="">
-<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14">
-<circle cx="12" cy="12" r="3"></circle>
-<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-</svg>
-        Settings
-      </button>
-<button onclick="if(confirm('End current session?')) window.location.href='#login'" onmouseout="this.style.color='#8197BA'" onmouseover="this.style.color='#FFFFFF'" style="background: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: rgb(129, 151, 186); font-size: 0.74rem; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer;" class="">
-<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14">
-<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-<polyline points="16 17 21 12 16 7"></polyline>
-<line x1="21" x2="9" y1="12" y2="12"></line>
-</svg>
-        <a href="javascript:void(0)" onclick="logoutTeacher()">Logout</a>
-      </button>
-</div>
-</div>
-</aside>
+<!-- 1. LEFT PERSISTENT COLLAPSIBLE NAVIGATION SIDEBAR -->
+<aside id="sp-teacher-sidebar" class="sp-teacher-sidebar" data-active="career"></aside>
+<script src="teacher-sidebar.js"></script>
 <!-- 2. MAIN APPLICATION CONTENT AREA -->
-<main class="app-main">
+<main class="app-main sp-teacher-main">
 <!-- Top Navigation & Breadcrumb Bar -->
 <header style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);">
 <div>

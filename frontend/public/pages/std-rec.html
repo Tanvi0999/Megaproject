@@ -4,7 +4,7 @@
 <title>Student Records Telemetry - StudentPath AI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <style>
     @layer base {
@@ -45,76 +45,14 @@
       }
     };
   </script>
+<link href="teacher-sidebar.css" rel="stylesheet">
 </head>
 <body class="bg-surface-bg font-sans text-slate-primary antialiased min-h-screen flex">
-<!-- Left Sidebar -->
-<aside class="fixed left-0 top-0 h-screen w-72 bg-navy-primary z-50 flex flex-col justify-between shadow-xl">
-<div class="flex flex-col">
-<!-- Brand Header -->
-<div class="px-6 pt-7 pb-5">
-<div class="flex items-center gap-3">
-<div class="w-9 h-9 rounded-lg bg-blue-secondary/20 border border-blue-secondary/30 flex items-center justify-center text-white shadow-sm">
-<span class="material-symbols-outlined text-[22px]">school</span>
-</div>
-<span class="font-grotesk text-xl text-white tracking-tight font-bold">StudentPath </span>
-</div>
-<p class="mt-2 text-[10px] uppercase tracking-wider text-slate-300 font-semibold pl-0.5">INTELLIGENT PROFILING<br> &amp; TELEMETRY</p>
-</div>
-<div class="px-6 py-1">
-<div class="h-px w-full bg-white/10"></div>
-</div>
-<!-- Navigation Links -->
-<nav class="flex flex-col gap-1.5 px-4 mt-3">
-<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-all text-sm font-medium" data-path="dashboard" href="teacher-dashboard.html">
-<span class="material-symbols-outlined text-[20px]">grid_view</span>
-<span class="">Dashboard</span>
-</a>
-<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-all text-sm font-medium" data-path="attendance-prediction" href="att-pre.html">
-<span class="material-symbols-outlined text-[20px]">event_upcoming</span>
-<span class="">Attendance Prediction</span>
-</a>
-<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-all text-sm font-medium" data-path="marks-prediction" href="mark-pre.html">
-<span class="material-symbols-outlined text-[20px]">insights</span>
-<span class="">Marks Prediction</span>
-</a>
-<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-all text-sm font-medium" data-path="career-recommendation" href="career.html">
-<span class="material-symbols-outlined text-[20px]">explore</span>
-<span class="">Career Recommendation</span>
-</a>
-<!-- Active Highlight: White pill card with navy text -->
-<a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all bg-white text-navy-primary font-bold shadow-md" data-path="student-records" href="#">
-<span class="material-symbols-outlined text-[20px]">badge</span>
-<span class="">Student Records</span>
-</a>
-</nav>
-</div>
-<!-- Authenticated Faculty Session Card -->
-<div class="p-4 flex flex-col gap-3"><div class="p-3.5 rounded-xl bg-navy-dark border border-white/10 shadow-lg">
-  <div class="flex items-center">
-    <div class="w-9 h-9 rounded-full bg-slate-700/60 border border-white/10 flex items-center justify-center text-slate-300 mr-3 shrink-0" id="sidebar-user-avatar">
-      <span class="material-symbols-outlined text-[20px]">person</span>
-    </div>
-    <div class="flex flex-col min-w-0 flex-1">
-      <span class="text-sm font-bold text-white truncate leading-tight" id="sidebar-user-name">Authenticated Faculty</span>
-      <span class="text-xs text-slate-400 truncate mt-0.5 leading-tight" id="sidebar-user-role">Session Active</span>
-    </div>
-  </div>
-</div>
-<div class="flex items-center justify-between px-2 pt-0.5 text-xs text-slate-400">
-  <a class="flex items-center gap-1.5 hover:text-white transition-colors" data-path="settings" href="#">
-    <span class="material-symbols-outlined text-[16px]">settings</span>
-    <span class="">Settings</span>
-  </a>
-  <a class="flex items-center gap-1.5 hover:text-white transition-colors"
-   href="javascript:void(0)"
-   onclick="logoutTeacher()">
-  <span class="material-symbols-outlined text-[16px]">logout</span>
-  <span>Logout</span>
-</a>
-</div></div>
-</aside>
+<!-- Left Collapsible Sidebar -->
+<aside id="sp-teacher-sidebar" class="sp-teacher-sidebar" data-active="records"></aside>
+<script src="teacher-sidebar.js"></script>
 <!-- Main Canvas Container -->
-<div class="pl-72 flex-1 flex flex-col min-h-screen bg-surface-bg">
+<div class="sp-teacher-main flex-1 flex flex-col min-h-screen bg-surface-bg">
 <!-- Top Bar Navigation Chrome -->
 
 <main class="p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
@@ -1312,66 +1250,6 @@ Next Milestones: <strong class="text-navy-primary" id="careerNextMilestone">Caps
 
 
 <script class="">
-  (function initTeacherProfile() {
-    function getMonogram(name) {
-      if (!name) return 'FC';
-      const parts = name.trim().replace(/^Dr\.?\s+|^Prof\.?\s+|^Mr\.?\s+|^Ms\.?\s+/i, '').split(/\s+/);
-      if (parts.length >= 2) {
-        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-      }
-      return (name.trim().substring(0, 2) || 'FC').toUpperCase();
-    }
-
-    function updateProfile() {
-      const avatarEl = document.getElementById('sidebar-user-avatar');
-      const nameEl = document.getElementById('sidebar-user-name');
-      const roleEl = document.getElementById('sidebar-user-role');
-      if (!avatarEl || !nameEl || !roleEl) return;
-
-      let user = null;
-      const authKeys = ['currentUser', 'authenticatedTeacher', 'facultyUser', 'user', 'studentpath_auth'];
-      for (const key of authKeys) {
-        const raw = sessionStorage.getItem(key) || localStorage.getItem(key);
-        if (raw) {
-          try {
-            user = JSON.parse(raw);
-            if (user) break;
-          } catch (e) {
-            if (typeof raw === 'string' && raw.trim() && !raw.startsWith('{')) {
-              user = { name: raw };
-              break;
-            }
-          }
-        }
-      }
-
-      const storedName = sessionStorage.getItem('teacherName') || localStorage.getItem('teacherName') || (user && (user.name || user.fullName || user.username));
-      const storedRole = sessionStorage.getItem('teacherRole') || localStorage.getItem('teacherRole') || (user && (user.role || user.title || user.facultyId || user.dept));
-
-      if (storedName && storedName.trim()) {
-        const cleanName = storedName.trim();
-        nameEl.textContent = cleanName;
-        avatarEl.textContent = getMonogram(cleanName);
-      } else {
-        nameEl.textContent = 'Authenticated Faculty';
-        avatarEl.textContent = 'FC';
-      }
-
-      if (storedRole && storedRole.trim()) {
-        roleEl.textContent = storedRole.trim();
-      } else {
-        roleEl.textContent = 'Session Active // Portal';
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', updateProfile);
-    } else {
-      updateProfile();
-    }
-
-    window.addEventListener('storage', updateProfile);
-  })();
   function logoutTeacher() {
     try {
         sessionStorage.clear();
